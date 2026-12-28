@@ -8,7 +8,7 @@ from sklearn.metrics import accuracy_score
 
 #Collection and processing data
 # loading the .csv data to a Pandas DataFrame
-df = pd.read_csv('/heart.csv')
+df = pd.read_csv('Dataset.csv')
 
 # print first 5 rows of the dataset
 df.head()
@@ -32,7 +32,7 @@ df.describe()
 df['target'].value_counts()
 
 #Splitting the Features and Target
-X = df.drop(columns='target', axis=1)
+X = df.drop(columns='target')
 Y = df['target']
 
 print(Y)
@@ -44,6 +44,7 @@ print(X.shape, X_train.shape, X_test.shape)
 
 ##Model Training
 # training the LogisticRegression model with Training data
+model = LogisticRegression(max_iter=1000)
 model.fit(X_train, Y_train)
 
 # accuracy on training data
